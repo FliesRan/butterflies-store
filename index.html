@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>butterflies — Toko Akun Digital & Aplikasi Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --berry: #9e2a45;
+      --berry-dark: #7d1e35;
+      --pink-bg: #fff3f7;
+      --pink-soft: #ffe3ec;
+      --cream: #fffdfd;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, #ffd8e6 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, #ffe8f0 0%, transparent 42%),
+        linear-gradient(180deg, #fff6f9 0%, #ffeef4 55%, #fff9fb 100%);
+      color: #4a1c29;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    .berry-outline {
+      text-shadow:
+        -2px -2px 0 #ffffff,
+         2px -2px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         2px  2px 0 #ffffff,
+         0px  3px 0 rgba(158, 42, 69, 0.2);
+    }
+
+    .scallop-border {
+      background-image: radial-gradient(circle at 12px 0, transparent 10px, #ffe3ec 10.5px);
+      background-size: 24px 12px;
+      height: 12px;
+    }
+
+    .dashed-card {
+      border: 2px dashed #f4a9c0;
+      box-shadow: 0 10px 25px -12px rgba(158, 42, 69, 0.18);
+    }
+
+    .product-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -12px rgba(158, 42, 69, 0.28);
+      border-color: #e88aa8;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      background-color: rgba(58, 16, 29, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#ffd2e2] selection:text-[#7d1e35]">
+  <!-- Wrapper mobile-first agar tetap nyaman di desktop -->
+  <div class="mx-auto max-w-[480px] min-h-screen bg-[#fff8fa] shadow-2xl shadow-[#9e2a45]/10 relative flex flex-col">
+
+    <!-- 1. HEADER ATAS -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#ffd6e4] px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff9ec0] to-[#9e2a45] p-0.5 shrink-0 shadow-sm">
+            <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-lg">
+              🦋
+            </div>
+          </div>
+          <div class="truncate">
+            <h1 class="font-display text-lg font-bold text-[#9e2a45] leading-none truncate">butterflies</h1>
+            <p class="text-[11px] text-[#a35b70] mt-0.5 truncate">Premium Accounts Store</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="openGuideModal()"
+            class="px-2.5 py-1.5 rounded-full bg-[#ffe6ef] hover:bg-[#ffd3e3] text-[#9e2a45] text-xs font-semibold border border-[#f8b7ce] transition active:scale-95"
+          >
+            Bedanya apa aja?
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartModal()"
+            aria-label="Buka keranjang belanja"
+            class="relative w-10 h-10 rounded-full bg-[#9e2a45] hover:bg-[#7d1e35] text-white flex items-center justify-center shadow-sm transition active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span
+              id="cartBadge"
+              class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#ff5c93] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="scallop-border w-full"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 px-4 pt-3 pb-24 space-y-4">
+
+      <!-- 2. BANNER & KARTU PROFIL TOKO -->
+      <section class="space-y-3">
+        <!-- Banner Ilustrasi -->
+        <div class="relative overflow-hidden rounded-3xl border-2 border-white shadow-md bg-gradient-to-r from-[#ff9ec0] via-[#ffc5da] to-[#ffdff0] p-4">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/35"></div>
+          <div class="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#9e2a45]/10"></div>
+
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 text-[#9e2a45] text-[11px] font-bold shadow-sm">
+                ✨ Trusted Digital Shop
+              </span>
+              <h2 class="font-display text-2xl font-bold text-[#9e2a45] berry-outline leading-tight">
+                butterflies
+              </h2>
+              <p class="text-xs font-medium text-[#6c263b]">
+                Streaming, AI, Musik & Editing • Fast Respon
+              </p>
+            </div>
+            <div class="w-20 h-20 rounded-2xl bg-white/85 border-2 border-white shadow flex flex-col items-center justify-center shrink-0">
+              <span class="text-3xl">🦋</span>
+              <span class="text-[10px] font-bold text-[#9e2a45] mt-0.5">23+ Apps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avatar & Nama Toko -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-16 h-16 rounded-full bg-white p-1 ring-2 ring-[#9e2a45] shadow flex items-center justify-center text-3xl shrink-0">
+            🦋
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 class="font-display text-2xl font-bold text-[#9e2a45] berry-outline">butterflies</h2>
+              <span class="text-sm">🌸</span>
+            </div>
+            <p class="text-xs text-[#8b4a5e]">Akun premium legal, bergaransi & ramah di kantong</p>
+          </div>
+        </div>
+
+        <!-- Kartu Bio Dashed -->
+        <div class="bg-white rounded-3xl dashed-card overflow-hidden">
+          <div class="p-4 space-y-2 text-[13px] text-[#552232]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span>🦋</span>
+              <span class="font-semibold text-[#9e2a45]">business</span>
+              <span class="text-[#c57d93]">• little world of trusted service</span>
+              <span>🍓</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-medium text-[#8b4a5e]">status :</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                open
+              </span>
+              <span class="text-xs text-[#8b4a5e]">• WA:</span>
+              <a
+                href="https://wa.me/6289531541331"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-bold text-[#9e2a45] underline decoration-[#f4a9c0]"
+              >
+                089531541331
+              </a>
+            </div>
+            <p class="text-xs text-[#7c4657]">
+              🌈 siap nemenin nonton, ngedit, kerja & belajar setiap hari
+            </p>
+          </div>
+          <div class="bg-[#ffe9f1] px-4 py-2 flex items-center justify-between text-xs font-semibold text-[#9e2a45]">
+            <span>Jam buka 08.00 - 23.00 WIB</span>
+            <a
+              href="https://wa.me/6289531541331"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 hover:underline"
+            >
+              Chat WA →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PENCARIAN & FILTER KATEGORI -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <h3 class="font-display text-lg font-bold text-[#4a1c29] shrink-0">Mau jajan apa?</h3>
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Cari aplikasi..."
+              oninput="renderProducts()"
+              class="w-full rounded-full bg-white border border-[#f5bfd2] pl-9 pr-4 py-2 text-sm text-[#4a1c29] placeholder-[#b98395] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#9e2a45]/30 focus:border-[#9e2a45]"
+            />
+            <svg class="w-4 h-4 text-[#b98395] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tabs Kategori -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Diisi via JS -->
+        </div>
+      </section>
+
+      <!-- 4. KATALOG PRODUK (2 KOLOM) -->
+      <section>
+        <div class="flex items-center justify-between mb-2.5 px-0.5">
+          <p id="resultCount" class="text-xs font-semibold text-[#8b4a5e]">Menampilkan 23 aplikasi</p>
+          <button
+            type="button"
+            onclick="openGuideModal()"
+            class="text-xs font-semibold text-[#9e2a45] hover:underline"
+          >
+            Panduan paket ↗
+          </button>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-2 gap-2.5">
+          <!-- Diisi via JS -->
+        </div>
+
+        <div id="emptyState" class="hidden text-center py-10 bg-white rounded-3xl border border-dashed border-[#f4a9c0]">
+          <p class="text-3xl mb-2">🦋</p>
+          <p class="text-sm font-semibold text-[#9e2a45]">Aplikasi tidak ditemukan</p>
+          <p class="text-xs text-[#9c6375] mt-1">Coba kata kunci lain atau pilih kategori Semua.</p>
+        </div>
+      </section>
+
+      <!-- INFO PEMBAYARAN & KONTAK -->
+      <section class="bg-white rounded-3xl border border-[#ffd3e3] p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-sm font-bold text-[#9e2a45]">Pembayaran yang tersedia</h3>
+          <span class="text-[11px] font-medium text-[#8b4a5e]">Konfirmasi via WA</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded-full bg-[#f3e8ff] text-[#6b21a8] text-xs font-bold">OVO</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#e0f2fe] text-[#0369a1] text-xs font-bold">DANA</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#ffedd5] text-[#c2410c] text-xs font-bold">ShopeePay</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#dcfce7] text-[#15803d] text-xs font-bold">GoPay</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#ffe4ec] text-[#9e2a45] text-xs font-bold">QRIS</span>
+        </div>
+        <div class="pt-2 border-t border-[#ffe6ef] flex items-center justify-between text-xs">
+          <span class="text-[#7c4657]">Kontak Penjual: <strong class="text-[#9e2a45]">089531541331</strong></span>
+          <a
+            href="https://wa.me/6289531541331"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-full bg-[#9e2a45] text-white font-semibold hover:bg-[#7d1e35] transition"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-full bg-[#4a1c29] text-white text-xs font-semibold shadow-lg flex items-center gap-2"
+  >
+    <span>🦋</span>
+    <span id="toastText">Ditambahkan ke keranjang</span>
+  </div>
+
+  <!-- MODAL 1: DETAIL PAKET PRODUK -->
+  <div id="productModal" class="fixed inset-0 z-40 hidden modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[480px] max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-4 sm:border-4 border-[#9e2a45]">
+      <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-4 border-b border-[#ffe0eb] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modalIcon" class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-sm"></div>
+          <div>
+            <h3 id="modalTitle" class="font-display text-lg font-bold text-[#9e2a45] leading-tight"></h3>
+            <p id="modalCategory" class="text-xs text-[#8b4a5e]"></p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeProductModal()"
+          class="w-9 h-9 rounded-full bg-[#ffe8f0] hover:bg-[#ffd2e2] text-[#9e2a45] font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Pilih Jenis Akun -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-[#9e2a45] mb-2">
+            1. Pilih Jenis Akun
+          </label>
+          <div id="variantList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Pilih Durasi / Paket -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wide text-[#9e2a45] mb-2">
+            2. Pilih Durasi / Paket
+          </label>
+          <div id="planList" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Opsi Tambahan Khusus (misal Canva Designer) -->
+        <div id="extraOptionBox" class="hidden bg-[#fff3f7] border border-[#f7bfd3] rounded-2xl p-3">
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input
+                id="designerAddonCheckbox"
+                type="checkbox"
+                onchange="updateSelectedSummary()"
+                class="w-4 h-4 accent-[#9e2a45] rounded"
+              />
+              <div>
+                <p class="text-xs font-bold text-[#9e2a45]">Tambah Opsi Designer</p>
+                <p class="text-[11px] text-[#7c4657]">Akses fitur Designer Canva</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-[#9e2a45]">+Rp2.000</span>
+          </label>
+        </div>
+
+        <!-- Ringkasan Harga -->
+        <div class="bg-[#fff6f9] rounded-2xl p-3.5 border border-[#ffd6e4] flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-[#8b4a5e]">Harga paket terpilih</p>
+            <p id="selectedPlanLabel" class="text-xs font-semibold text-[#4a1c29]"></p>
+          </div>
+          <p id="selectedPlanPrice" class="font-display text-xl font-bold text-[#9e2a45]"></p>
+        </div>
+
+        <button
+          type="button"
+          onclick="addSelectedToCart()"
+          class="w-full py-3.5 rounded-2xl bg-[#9e2a45] hover:bg-[#7d1e35] text-white font-bold text-sm shadow-lg shadow-[#9e2a45]/25 transition active:scale-[0.99]"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PANDUAN "BEDANYA APA AJA?" -->
+  <div id="guideModal" class="fixed inset-0 z-40 hidden modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[480px] max-h-[88vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl">
+      <div class="bg-gradient-to-r from-[#ff9ec0] to-[#ffc9dc] px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#9e2a45]">Bedanya apa aja?</h3>
+          <p class="text-xs text-[#6c263b]">Biar nggak salah pilih paket, kak 🦋</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeGuideModal()"
+          class="w-9 h-9 rounded-full bg-white text-[#9e2a45] font-bold flex items-center justify-center shadow"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 space-y-2.5 text-xs">
+        <div class="rounded-2xl bg-[#ffeef4] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🍓</span>
+          <div>
+            <p class="font-bold text-[#9e2a45] text-sm">Sharing</p>
+            <p class="text-[#5c2c3b] mt-0.5">Satu akun dipakai bareng pembeli lain. Harganya lebih hemat.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#e8f2ff] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🏰</span>
+          <div>
+            <p class="font-bold text-[#1e4d8c] text-sm">Privat</p>
+            <p class="text-[#365278] mt-0.5">Satu akun khusus buat kamu, nggak dibagi dengan pembeli lain.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#eef8e6] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🌼</span>
+          <div>
+            <p class="font-bold text-[#3b6e22] text-sm">1U1P</p>
+            <p class="text-[#4b693b] mt-0.5">1 user 1 profil. Profilnya kamu pakai sendiri, akunnya bareng pembeli lain.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#fff4d6] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🦋</span>
+          <div>
+            <p class="font-bold text-[#8c5a00] text-sm">2U1P</p>
+            <p class="text-[#6e4f16] mt-0.5">2 user 1 profil. Satu profil dipakai berdua.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#ffe9f1] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">🌈</span>
+          <div>
+            <p class="font-bold text-[#9e2a45] text-sm">Famplan</p>
+            <p class="text-[#5c2c3b] mt-0.5">Kamu masuk sebagai anggota paket family.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#e7efff] p-3.5 flex items-start gap-3">
+          <span class="text-2xl">⭐</span>
+          <div>
+            <p class="font-bold text-[#2b4c8c] text-sm">Indplan</p>
+            <p class="text-[#425b8a] mt-0.5">Paket individu, khusus buat satu orang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: KERANJANG & CHECKOUT WHATSAPP -->
+  <div id="cartModal" class="fixed inset-0 z-40 hidden modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[480px] max-h-[92vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-4 sm:border-4 border-[#9e2a45]">
+      <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-4 border-b border-[#ffe0eb] flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-[#9e2a45]">Keranjang butterflies</h3>
+          <p class="text-xs text-[#8b4a5e]">Cek pesanan lalu checkout ke WhatsApp</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCartModal()"
+          class="w-9 h-9 rounded-full bg-[#ffe8f0] hover:bg-[#ffd2e2] text-[#9e2a45] font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="cartItemsList" class="space-y-2.5"></div>
+
+        <!-- Form Data Pembeli -->
+        <form id="checkoutForm" onsubmit="submitCheckout(event)" class="space-y-3 pt-2 border-t border-[#ffe6ef]">
+          <p class="text-xs font-bold uppercase tracking-wide text-[#9e2a45]">Data Pembeli</p>
+
+          <div>
+            <label for="buyerName" class="block text-xs font-medium text-[#5c2c3b] mb-1">Nama / Panggilan *</label>
+            <input
+              id="buyerName"
+              type="text"
+              required
+              placeholder="Contoh: Nisa"
+              class="w-full rounded-xl border border-[#f2bdd0] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9e2a45]/30"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="buyerWa" class="block text-xs font-medium text-[#5c2c3b] mb-1">No. WhatsApp *</label>
+              <input
+                id="buyerWa"
+                type="tel"
+                required
+                placeholder="08xxxxxxxxxx"
+                class="w-full rounded-xl border border-[#f2bdd0] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9e2a45]/30"
+              />
+            </div>
+            <div>
+              <label for="buyerPayment" class="block text-xs font-medium text-[#5c2c3b] mb-1">Metode Bayar</label>
+              <select
+                id="buyerPayment"
+                class="w-full rounded-xl border border-[#f2bdd0] px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#9e2a45]/30"
+              >
+                <option value="QRIS">QRIS</option>
+                <option value="DANA">DANA</option>
+                <option value="OVO">OVO</option>
+                <option value="ShopeePay">ShopeePay</option>
+                <option value="GoPay">GoPay</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="buyerNote" class="block text-xs font-medium text-[#5c2c3b] mb-1">Catatan (Email / Device / Request)</label>
+            <input
+              id="buyerNote"
+              type="text"
+              placeholder="Contoh: Login di iPhone, email: ..."
+              class="w-full rounded-xl border border-[#f2bdd0] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9e2a45]/30"
+            />
+          </div>
+
+          <div class="bg-[#fff3f7] rounded-2xl p-3.5 flex items-center justify-between border border-[#ffd3e3]">
+            <span class="text-xs font-bold text-[#6c263b]">Total Pembayaran</span>
+            <span id="cartTotal" class="font-display text-xl font-bold text-[#9e2a45]">Rp0</span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-2xl bg-[#9e2a45] hover:bg-[#7d1e35] text-white font-bold text-sm shadow-lg shadow-[#9e2a45]/25 transition active:scale-[0.99]"
+          >
+            Checkout via WhatsApp (089531541331)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = '6289531541331';
+
+    const CATEGORIES = [
+      'Semua',
+      'Streaming',
+      'Short Drama',
+      'Musik',
+      'Produktivitas & AI',
+      'Desain & Editing',
+      'Foto & Kamera'
+    ];
+
+    // Data produk lengkap sesuai pricelist butterflies
+    const PRODUCTS = [
+      {
+        id: 'netflix',
+        name: 'Netflix',
+        category: 'Streaming',
+        icon: '🎬',
+        badgeBg: 'bg-rose-100 text-rose-700',
+        variants: {
+          'Sharing 1P1U': [
+            { label: '1 hari', price: 6000 },
+            { label: '3 hari', price: 12000 },
+            { label: '7 hari', price: 18000 },
+            { label: '14 hari', price: 30000 },
+            { label: '1 bulan', price: 45000 }
+          ],
+          'Sharing 1P2U': [
+            { label: '1 hari', price: 5000 },
+            { label: '3 hari', price: 8000 },
+            { label: '7 hari', price: 15000 },
+            { label: '14 hari', price: 25000 },
+            { label: '1 bulan', price: 30000 }
+          ],
+          'Semi Private': [
+            { label: '1 bulan', price: 55000 }
+          ]
+        }
+      },
+      {
+        id: 'viu',
+        name: 'Viu',
+        category: 'Streaming',
+        icon: '📺',
+        badgeBg: 'bg-amber-100 text-amber-800',
+        variants: {
+          'Anti Limit': [
+            { label: '1 hari', price: 3000 },
+            { label: '3 hari', price: 6000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 15000 },
+            { label: '2 bulan', price: 20000 },
+            { label: '3 bulan', price: 25000 },
+            { label: '6 bulan', price: 35000 },
+            { label: '1 tahun', price: 45000 }
+          ],
+          'Private Biasa': [
+            { label: '1 hari', price: 2000 },
+            { label: '3 hari', price: 4000 },
+            { label: '7 hari', price: 8000 },
+            { label: '1 bulan', price: 10000 },
+            { label: '2 bulan', price: 15000 },
+            { label: '3 bulan', price: 20000 },
+            { label: '6 bulan', price: 30000 },
+            { label: '1 tahun', price: 40000 }
+          ]
+        }
+      },
+      {
+        id: 'youtube',
+        name: 'YouTube',
+        category: 'Streaming',
+        icon: '▶️',
+        badgeBg: 'bg-red-100 text-red-700',
+        variants: {
+          'Indplan': [
+            { label: '1 bulan', price: 30000 },
+            { label: '3 bulan', price: 60000 }
+          ],
+          'Famplan': [
+            { label: '1 bulan', price: 10000 },
+            { label: '2 bulan', price: 15000 }
+          ],
+          'Mixplan': [
+            { label: '3 bulan', price: 45000 }
+          ]
+        }
+      },
+      {
+        id: 'wetv',
+        name: 'WeTV',
+        category: 'Streaming',
+        icon: '🎞️',
+        badgeBg: 'bg-cyan-100 text-cyan-800',
+        variants: {
+          'Sharing': [
+            { label: '1 hari', price: 4000 },
+            { label: '3 hari', price: 6000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 15000 },
+            { label: '3 bulan', price: 30000 }
+          ],
+          'Anti Limit': [
+            { label: '1 bulan', price: 25000 }
+          ]
+        }
+      },
+      {
+        id: 'disney',
+        name: 'Disney+',
+        category: 'Streaming',
+        icon: '🏰',
+        badgeBg: 'bg-indigo-100 text-indigo-800',
+        variants: {
+          'Sharing 8U': [
+            { label: '1 hari', price: 5000 },
+            { label: '3 hari', price: 8000 },
+            { label: '7 hari', price: 15000 },
+            { label: '1 bulan', price: 30000 }
+          ],
+          'Sharing 4U': [
+            { label: '1 hari', price: 8000 },
+            { label: '3 hari', price: 12000 },
+            { label: '7 hari', price: 20000 },
+            { label: '1 bulan', price: 45000 }
+          ]
+        }
+      },
+      {
+        id: 'capcut',
+        name: 'CapCut',
+        category: 'Desain & Editing',
+        icon: '✂️',
+        badgeBg: 'bg-slate-100 text-slate-800',
+        variants: {
+          'Sharing 3U': [
+            { label: '1 hari', price: 5000 },
+            { label: '3 hari', price: 8000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 30000 }
+          ],
+          'Sharing 2U': [
+            { label: '1 hari', price: 8000 },
+            { label: '3 hari', price: 12000 },
+            { label: '7 hari', price: 18000 },
+            { label: '1 bulan', price: 35000 }
+          ],
+          'Private': [
+            { label: '1 hari', price: 10000 },
+            { label: '3 hari', price: 15000 },
+            { label: '7 hari', price: 20000 },
+            { label: '1 bulan', price: 45000 }
+          ]
+        }
+      },
+      {
+        id: 'iqiyi',
+        name: 'iQIYI',
+        category: 'Streaming',
+        icon: '🍈',
+        badgeBg: 'bg-emerald-100 text-emerald-800',
+        variants: {
+          'Standar': [
+            { label: '1 hari', price: 2000 },
+            { label: '3 hari', price: 5000 },
+            { label: '7 hari', price: 8000 },
+            { label: '1 bulan', price: 15000 },
+            { label: '3 bulan', price: 25000 },
+            { label: '1 tahun', price: 35000 }
+          ],
+          'Premium': [
+            { label: '1 hari', price: 5000 },
+            { label: '3 hari', price: 10000 },
+            { label: '7 hari', price: 15000 },
+            { label: '1 bulan', price: 25000 },
+            { label: '3 bulan', price: 35000 },
+            { label: '1 tahun', price: 40000 }
+          ]
+        }
+      },
+      {
+        id: 'chatgpt',
+        name: 'ChatGPT+',
+        category: 'Produktivitas & AI',
+        icon: '🤖',
+        badgeBg: 'bg-teal-100 text-teal-800',
+        variants: {
+          'Sharing GPT 5U': [
+            { label: '1 hari', price: 15000 },
+            { label: '3 hari', price: 20000 },
+            { label: '7 hari', price: 30000 }
+          ],
+          'GPT+ 5U': [
+            { label: '1 bulan', price: 60000 }
+          ]
+        }
+      },
+      {
+        id: 'spotify',
+        name: 'Spotify',
+        category: 'Musik',
+        icon: '🎧',
+        badgeBg: 'bg-green-100 text-green-800',
+        variants: {
+          'Famplan': [
+            { label: '1 hari', price: 5000 },
+            { label: '2 hari', price: 8000 },
+            { label: '3 hari', price: 10000 },
+            { label: '5 hari', price: 15000 },
+            { label: '7 hari', price: 17000 },
+            { label: '1 bulan', price: 25000 }
+          ]
+        }
+      },
+      {
+        id: 'gagao',
+        name: 'Gagao Holala',
+        category: 'Short Drama',
+        icon: '🦊',
+        badgeBg: 'bg-orange-100 text-orange-800',
+        variants: {
+          'Sharing': [
+            { label: '1 hari', price: 5000 },
+            { label: '3 hari', price: 7000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 15000 },
+            { label: '3 bulan', price: 25000 }
+          ]
+        }
+      },
+      {
+        id: 'primevideo',
+        name: 'Prime Video',
+        category: 'Streaming',
+        icon: '📡',
+        badgeBg: 'bg-sky-100 text-sky-800',
+        variants: {
+          'Sharing': [
+            { label: '1 hari', price: 3000 },
+            { label: '3 hari', price: 6000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 15000 }
+          ],
+          'Private': [
+            { label: '1 bulan', price: 30000 }
+          ]
+        }
+      },
+      {
+        id: 'hbo',
+        name: 'HBO',
+        category: 'Streaming',
+        icon: '🎭',
+        badgeBg: 'bg-purple-100 text-purple-800',
+        variants: {
+          'Sharing': [
+            { label: '1 hari', price: 4000 },
+            { label: '3 hari', price: 8000 },
+            { label: '7 hari', price: 12000 },
+            { label: '1 bulan', price: 25000 }
+          ]
+        }
+      },
+      {
+        id: 'ms365',
+        name: 'Microsoft 365',
+        category: 'Produktivitas & AI',
+        icon: '📊',
+        badgeBg: 'bg-blue-100 text-blue-800',
+        variants: {
+          'Famplan/Invite': [
+            { label: '1 bulan', price: 15000 },
+            { label: '2 bulan', price: 25000 },
+            { label: '3 bulan', price: 30000 },
+            { label: '6 bulan', price: 55000 },
+            { label: '1 tahun', price: 60000 }
+          ]
+        }
+      },
+      {
+        id: 'bstation',
+        name: 'Bstation',
+        category: 'Streaming',
+        icon: '🍙',
+        badgeBg: 'bg-cyan-100 text-cyan-800',
+        variants: {
+          'Sharing': [
+            { label: '1 hari', price: 4000 },
+            { label: '3 hari', price: 8000 },
+            { label: '7 hari', price: 10000 },
+            { label: '1 bulan', price: 15000 },
+            { label: '3 bulan', price: 25000 },
+            { label: '1 tahun', price: 35000 }
+          ]
+        }
+      },
+      {
+        id: 'zoom',
+        name: 'Zoom',
+        category: 'Produktivitas & AI',
+        icon: '💻',
+        badgeBg: 'bg-blue-100 text-blue-700',
+        variants: {
+          '100 Partisipan': [
+            { label: '1 jam', price: 7000 },
+            { label: '3 jam', price: 10000 },
+            { label: '1 hari', price: 15000 },
+            { label: '3 hari', price: 25000 },
+            { label: '7 hari', price: 35000 },
+            { label: '14 hari', price: 45000 },
+            { label: '1 bulan', price: 55000 }
+          ]
+        }
+      },
+      {
+        id: 'vidio',
+        name: 'Vidio Platinum',
+        category: 'Streaming',
+        icon: '🏟️',
+        badgeBg: 'bg-pink-100 text-pink-800',
+        variants: {
+          'Sharing Mobile': [
+            { label: '1 bulan', price: 30000 }
+          ],
+          'Private Mobile': [
+            { label: '1 hari', price: 8000 },
+            { label: '3 hari', price: 15000 },
+            { label: '7 hari', price: 20000 },
+            { label: '1 bulan', price: 40000 }
+          ],
+          'All Device': [
+            { label: '1 hari', price: 10000 },
+            { label: '3 hari', price: 20000 },
+            { label: '7 hari', price: 25000 },
+            { label: '1 bulan', price: 55000 }
+          ],
+          'TV Only': [
+            { label: '1 bulan', price: 25000 }
+          ]
+        }
+      },
+      {
+        id: 'canva',
+        name: 'Canva',
+        category: 'Desain & Editing',
+        icon: '🎨',
+        badgeBg: 'bg-violet-100 text-violet-800',
+        hasDesignerAddon: true,
+        variants: {
+          'Member': [
+            { label: '1 hari', price: 2000 },
+            { label: '3 hari', price: 4000 },
+            { label: '7 hari', price: 6000 },
+            { label: '1 bulan', price: 10000 },
+            { label: '2 bulan', price: 13000 },
+            { label: '3 bulan', price: 17000 },
+            { label: '4 bulan', price: 20000 },
+            { label: '5 bulan', price: 24000 },
+            { label: '6 bulan', price: 27000 },
+            { label: '1 tahun', price: 30000 }
+          ]
+        }
+      },
+      {
+        id: 'vco',
+        name: 'V+CO',
+        category: 'Foto & Kamera',
+        icon: '📷',
+        badgeBg: 'bg-neutral-200 text-neutral-800',
+        variants: {
+          'Plus': [{ label: '1 tahun', price: 30000 }],
+          'Pro': [{ label: '1 tahun', price: 35000 }]
+        }
+      },
+      {
+        id: 'applemusic',
+        name: 'Apple Music',
+        category: 'Musik',
+        icon: '🎵',
+        badgeBg: 'bg-rose-100 text-rose-800',
+        variants: {
+          'Famplan/IMESS': [
+            { label: '1 bulan', price: 20000 },
+            { label: '2 bulan', price: 25000 },
+            { label: '3 bulan', price: 30000 }
+          ]
+        }
+      },
+      {
+        id: 'dazzcam',
+        name: 'Dazz Cam',
+        category: 'Foto & Kamera',
+        icon: '📸',
+        badgeBg: 'bg-fuchsia-100 text-fuchsia-800',
+        variants: {
+          'Lifetime': [
+            { label: 'Gar 6 bln', price: 30000 },
+            { label: 'Gar 1 thn', price: 40000 }
+          ]
+        }
+      },
+      {
+        id: 'loklok',
+        name: 'Loklok',
+        category: 'Short Drama',
+        icon: '🍿',
+        badgeBg: 'bg-indigo-100 text-indigo-800',
+        variants: {
+          'Basic': [{ label: '1 bulan', price: 25000 }],
+          'Standar': [{ label: '1 bulan', price: 30000 }]
+        }
+      },
+      {
+        id: 'alightmotion',
+        name: 'Alight Motion',
+        category: 'Desain & Editing',
+        icon: '✨',
+        badgeBg: 'bg-cyan-100 text-cyan-800',
+        variants: {
+          'Sharing': [
+            { label: '1 bulan', price: 15000 },
+            { label: '1 tahun', price: 30000 }
+          ]
+        }
+      },
+      {
+        id: 'meitu',
+        name: 'Meitu',
+        category: 'Foto & Kamera',
+        icon: '🌸',
+        badgeBg: 'bg-pink-100 text-pink-800',
+        variants: {
+          'VIP': [{ label: '7 hari', price: 15000 }],
+          'VIP+': [{ label: '7 hari', price: 20000 }]
+        }
+      }
+    ];
+
+    let activeCategory = 'Semua';
+    let currentProduct = null;
+    let currentVariant = null;
+    let currentPlan = null;
+    let cart = [];
+
+    function formatRupiah(amount) {
+      return 'Rp' + Number(amount).toLocaleString('id-ID');
+    }
+
+    function getMinPrice(product) {
+      let min = Infinity;
+      Object.values(product.variants).forEach((plans) => {
+        plans.forEach((p) => {
+          if (p.price < min) min = p.price;
+        });
+      });
+      return min;
+    }
+
+    function formatStartLabel(price) {
+      const rb = Math.round(price / 1000);
+      return `mulai ${rb}rb`;
+    }
+
+    function renderCategories() {
+      const tabs = document.getElementById('categoryTabs');
+      tabs.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 ${
+              isActive
+                ? 'bg-[#9e2a45] text-white shadow-sm'
+                : 'bg-white text-[#7c4657] border border-[#f5bfd2] hover:bg-[#ffe8f0]'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const counter = document.getElementById('resultCount');
+
+      counter.textContent = `Menampilkan ${filtered.length} aplikasi`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => {
+        const minPrice = getMinPrice(p);
+        return `
+          <button
+            type="button"
+            onclick="openProductModal('${p.id}')"
+            class="product-card text-left bg-white rounded-2xl border border-[#f6c5d6] p-3 flex items-center gap-2.5 shadow-sm"
+          >
+            <div class="w-11 h-11 rounded-xl ${p.badgeBg} flex items-center justify-center text-xl shrink-0">
+              ${p.icon}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm text-[#4a1c29] truncate">${p.name}</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#ffe8f0] text-[#9e2a45] text-[11px] font-bold">
+                ${formatStartLabel(minPrice)}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      currentProduct = product;
+      const variantNames = Object.keys(product.variants);
+      currentVariant = variantNames[0];
+      currentPlan = product.variants[currentVariant][0];
+
+      document.getElementById('modalIcon').className = `w-11 h-11 rounded-2xl ${product.badgeBg} flex items-center justify-center text-2xl shadow-sm`;
+      document.getElementById('modalIcon').textContent = product.icon;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalCategory').textContent = product.category;
+
+      const extraBox = document.getElementById('extraOptionBox');
+      const addonCheckbox = document.getElementById('designerAddonCheckbox');
+      addonCheckbox.checked = false;
+      if (product.hasDesignerAddon) {
+        extraBox.classList.remove('hidden');
+      } else {
+        extraBox.classList.add('hidden');
+      }
+
+      renderVariants();
+      renderPlans();
+      updateSelectedSummary();
+
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function renderVariants() {
+      const variantNames = Object.keys(currentProduct.variants);
+      document.getElementById('variantList').innerHTML = variantNames.map((v) => {
+        const active = v === currentVariant;
+        return `
+          <button
+            type="button"
+            onclick="selectVariant('${v.replace(/'/g, "\\'")}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              active
+                ? 'bg-[#9e2a45] text-white border-[#9e2a45]'
+                : 'bg-[#fff6f9] text-[#6c263b] border-[#f4bfd2] hover:bg-[#ffe6ef]'
+            }"
+          >
+            ${v}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(variant) {
+      currentVariant = variant;
+      currentPlan = currentProduct.variants[variant][0];
+      renderVariants();
+      renderPlans();
+      updateSelectedSummary();
+    }
+
+    function renderPlans() {
+      const plans = currentProduct.variants[currentVariant];
+      document.getElementById('planList').innerHTML = plans.map((plan, idx) => {
+        const active = currentPlan.label === plan.label && currentPlan.price === plan.price;
+        return `
+          <button
+            type="button"
+            onclick="selectPlan(${idx})"
+            class="p-2.5 rounded-xl border text-left transition ${
+              active
+                ? 'bg-[#ffe8f0] border-[#9e2a45] ring-1 ring-[#9e2a45]'
+                : 'bg-white border-[#f3c6d6] hover:bg-[#fff6f9]'
+            }"
+          >
+            <p class="text-xs font-bold text-[#4a1c29]">${plan.label}</p>
+            <p class="text-xs font-semibold text-[#9e2a45] mt-0.5">${formatRupiah(plan.price)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPlan(index) {
+      currentPlan = currentProduct.variants[currentVariant][index];
+      renderPlans();
+      updateSelectedSummary();
+    }
+
+    function getCurrentUnitPrice() {
+      const addon = currentProduct?.hasDesignerAddon && document.getElementById('designerAddonCheckbox').checked ? 2000 : 0;
+      return currentPlan.price + addon;
+    }
+
+    function updateSelectedSummary() {
+      const addon = currentProduct?.hasDesignerAddon && document.getElementById('designerAddonCheckbox').checked;
+      const total = getCurrentUnitPrice();
+      document.getElementById('selectedPlanLabel').textContent =
+        `${currentVariant} • ${currentPlan.label}${addon ? ' + Designer' : ''}`;
+      document.getElementById('selectedPlanPrice').textContent = formatRupiah(total);
+    }
+
+    function addSelectedToCart() {
+      if (!currentProduct || !currentPlan) return;
+      const addon = Boolean(currentProduct.hasDesignerAddon && document.getElementById('designerAddonCheckbox').checked);
+      const unitPrice = getCurrentUnitPrice();
+      const key = `${currentProduct.id}|${currentVariant}|${currentPlan.label}|${addon ? 'designer' : 'base'}`;
+
+      const existing = cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          name: currentProduct.name,
+          variant: currentVariant,
+          duration: currentPlan.label,
+          addon,
+          unitPrice,
+          qty: 1
+        });
+      }
+
+      updateCartBadge();
+      closeProductModal();
+      showToast(`${currentProduct.name} (${currentPlan.label}) masuk keranjang`);
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function changeCartQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 bg-[#fff6f9] rounded-2xl border border-dashed border-[#f4a9c0]">
+            <p class="text-2xl mb-1">🛒</p>
+            <p class="text-xs font-semibold text-[#9e2a45]">Keranjang masih kosong</p>
+            <p class="text-[11px] text-[#8b4a5e]">Pilih aplikasi di katalog untuk mulai belanja.</p>
+          </div>
+        `;
+        totalEl.textContent = formatRupiah(0);
+        return;
+      }
+
+      let grandTotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const subtotal = item.unitPrice * item.qty;
+        grandTotal += subtotal;
+        return `
+          <div class="bg-[#fff8fa] border border-[#f5c8d8] rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-[#4a1c29] truncate">${item.name}</p>
+              <p class="text-[11px] text-[#8b4a5e] truncate">
+                ${item.variant} • ${item.duration}${item.addon ? ' + Designer' : ''}
+              </p>
+              <p class="text-xs font-bold text-[#9e2a45] mt-0.5">${formatRupiah(subtotal)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="changeCartQty(${idx}, -1)"
+                class="w-7 h-7 rounded-full bg-white border border-[#f0b7cb] text-[#9e2a45] font-bold flex items-center justify-center"
+              >−</button>
+              <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+              <button
+                type="button"
+                onclick="changeCartQty(${idx}, 1)"
+                class="w-7 h-7 rounded-full bg-[#9e2a45] text-white font-bold flex items-center justify-center"
+              >+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatRupiah(grandTotal);
+    }
+
+    function submitCheckout(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        showToast('Keranjang masih kosong, kak!');
+        return;
+      }
+
+      const name = document.getElementById('buyerName').value.trim();
+      const wa = document.getElementById('buyerWa').value.trim();
+      const payment = document.getElementById('buyerPayment').value;
+      const note = document.getElementById('buyerNote').value.trim();
+
+      let total = 0;
+      const lines = cart.map((item, i) => {
+        const sub = item.unitPrice * item.qty;
+        total += sub;
+        return `${i + 1}. ${item.name} (${item.variant} - ${item.duration}${item.addon ? ' + Designer' : ''}) x${item.qty} = ${formatRupiah(sub)}`;
+      });
+
+      const message = [
+        `Halo *butterflies* 🦋, saya mau order:`,
+        ``,
+        ...lines,
+        ``,
+        `*Total:* ${formatRupiah(total)}`,
+        `*Pembayaran:* ${payment}`,
+        `*Nama:* ${name}`,
+        `*No. WA:* ${wa}`,
+        note ? `*Catatan:* ${note}` : null
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openGuideModal() {
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    // Inisialisasi awal
+    renderCategories();
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
